@@ -96,31 +96,53 @@ function generarGraficos(datos) {
     chartBar = new Chart(ctxBar, {
 
         type: "bar",
+        plugins:[ChartDataLabels],
 
         data: {
 
             labels: paises,
 
-            datasets: [
-                {
-                    label: "Solar",
-                    data: solar
-                },
-                {
-                    label: "Eólica",
-                    data: eolica
-                },
-                {
-                    label: "Hidráulica",
-                    data: hidraulica
-                }
-            ]
+           datasets: [
+{
+    label: "Solar",
+    data: solar,
+    backgroundColor: "#FFD54F",
+    borderColor: "#FBC02D",
+    borderWidth: 1
+},
+{
+    label: "Eólica",
+    data: eolica,
+    backgroundColor: "#66BB6A",
+    borderColor: "#43A047",
+    borderWidth: 1
+},
+{
+    label: "Hidráulica",
+    data: hidraulica,
+    backgroundColor: "#42A5F5",
+    borderColor: "#1E88E5",
+    borderWidth: 1
+}
+]
         },
 
-        options: {
-            responsive: true,
-            maintainAspectRatio: false
+        options:{
+    responsive:true,
+    maintainAspectRatio:false,
+
+    plugins:{
+        datalabels:{
+            anchor:'end',
+            align:'top',
+            color:'#000',
+            font:{
+                weight:'bold'
+            }
         }
+    }
+}
+        
 
     });
 
@@ -140,33 +162,71 @@ function generarGraficos(datos) {
         chartPie.destroy();
     }
 
-    chartPie = new Chart(ctxPie, {
+   chartPie = new Chart(ctxPie, {
 
-        type:"pie",
+    type: "pie",
 
-        data:{
+    data: {
 
-            labels:[
-                "Solar",
-                "Eólica",
-                "Hidráulica"
+        labels: [
+            "Solar",
+            "Eólica",
+            "Hidráulica"
+        ],
+
+        datasets: [{
+            data: [
+                totalSolar,
+                totalEolica,
+                totalHidraulica
             ],
 
-            datasets:[{
-                data:[
-                    totalSolar,
-                    totalEolica,
-                    totalHidraulica
-                ]
-            }]
-        },
+            backgroundColor: [
+                "#FFD54F",
+                "#66BB6A",
+                "#42A5F5"
+            ]
+        }]
+    },
 
-        options:{
-            responsive:true,
-            maintainAspectRatio:false
+    plugins: [ChartDataLabels],
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                position: "bottom"
+            },
+
+            datalabels: {
+
+                color: "#fff",
+
+                font: {
+                    weight: "bold",
+                    size: 16
+                },
+
+                formatter: (value, context) => {
+
+                    const total =
+                        context.chart.data.datasets[0].data
+                        .reduce((a,b)=>a+b,0);
+
+                    const porcentaje =
+                        ((value / total) * 100).toFixed(1);
+
+                    return porcentaje + "%";
+                }
+            }
         }
+    }
 
-    });
+});
 }
 function mostrarEnergia(tipo){
 
