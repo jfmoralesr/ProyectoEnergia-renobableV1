@@ -283,7 +283,7 @@ function mostrarEnergia(tipo){
         `;
     }
 
-    if(tipo === "hidraulica"){
+    if(tipo === "hidráulica"){
 
         contenido = `
         <h2>💧 Energía Hidráulica</h2>
